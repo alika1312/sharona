@@ -220,7 +220,7 @@ function HomePage() {
           minHeight: "100vh",
           display: "flex",
           alignItems: "center",
-          padding: "120px 54px 70px",
+          padding: "96px 54px 110px",
           background: "linear-gradient(155deg,#f5ecdb 0%,#eef0e0 55%,#f1ecdc 100%)",
           overflow: "hidden",
         }}
@@ -248,7 +248,7 @@ function HomePage() {
               <span style={{ display: "block", paddingBottom: ".09em" }}>ולצמוח</span>
             </h1>
             {/* the line that sets her apart, right under the headline */}
-            <p className="hero-tagline" style={{ fontSize: "clamp(18px,1.7vw,22px)", lineHeight: 1.55, maxWidth: "36ch", margin: "20px 0 0", color: "var(--color-text)" }}>
+            <p className="hero-tagline" style={{ fontSize: "clamp(20px,1.9vw,25px)", lineHeight: 1.5, maxWidth: "40ch", textWrap: "balance", margin: "20px 0 0", color: "var(--color-text)" }}>
               טיפול ממוקד, המשלב עבודה רגשית מעמיקה עם כלים מעשיים לשינוי בחיי היומיום.
             </p>
             {/* the four areas as round tags — plain HTML text, each a link to

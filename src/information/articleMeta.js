@@ -6,7 +6,7 @@
 // and trimmed here for the meta description. An article without one falls back
 // to its first paragraph. Nothing is invented.
 
-const BRAND = "שרונה קדושאי בר-נס";
+export const BRAND = "שרונה קדושאי בר-נס";
 const MAX_DESC = 155;
 // Above this length, appending the brand pushes the title well past what search
 // results show, so the article's own title stands alone.
@@ -32,4 +32,11 @@ export function articleDescription(article) {
 export function articlePageTitle(article) {
   const t = normalize(article.title);
   return t.length > MAX_TITLE_FOR_BRAND ? t : `${t} | ${BRAND}`;
+}
+
+// What a shared link shows (WhatsApp, Facebook…): always the article *and* her
+// name, however long the title — the <title> above drops the name past 45
+// chars for search results, which left long articles shared without it.
+export function articleShareTitle(article) {
+  return `${normalize(article.title)} | מאת ${BRAND}`;
 }

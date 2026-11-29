@@ -118,9 +118,6 @@ export const workshops = [
     summary: "סדנה יצירתית ומעוררת השראה לבניית חזון אישי, זוגי או ארגוני. בעזרת דמיון מודרך ומפת עתיד נתחבר לחלומות, לרצונות ולמטרות שלנו.",
     meta: "לזוגות, קבוצות וארגונים · שעתיים וחצי עד שלוש",
     image: "/vision-compass.webp",
-    // Tall image, shown whole (Sharona: "שיראו את התמונה כולה") in a
-    // taller frame than the other cards.
-    imageAspect: "4 / 5",
     ctaLabel: "לפרטים ותיאום סדנה",
     description: `סדנה חווייתית לבניית חזון אישי / זוגי / ארגוני
 

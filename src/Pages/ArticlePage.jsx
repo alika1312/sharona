@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 import { articles } from "../information/articles";
-import { articleDescription, articlePageTitle, normalize } from "../information/articleMeta";
+import { BRAND, articleDescription, articlePageTitle, articleShareTitle, normalize } from "../information/articleMeta";
 import ShareLinks from "../components/ShareLinks";
 import NotFoundPage from "./NotFoundPage";
 import { useReveal } from "../hooks/useReveal";
@@ -45,7 +45,9 @@ export const ArticlePage = () => {
         <title>{pageTitle}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={`${SITE}/article/${article.id}/`} />
-        <meta property="og:title" content={pageTitle} />
+        <meta property="og:title" content={articleShareTitle(article)} />
+        <meta name="author" content={BRAND} />
+        <meta property="article:author" content={BRAND} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`${SITE}/article/${article.id}/`} />
@@ -112,7 +114,7 @@ export const ArticlePage = () => {
           <div style={{ marginTop: 50, paddingTop: 30, borderTop: "1.5px solid color-mix(in srgb,var(--color-text) 12%,transparent)" }}>
             <ShareLinks
               url={`${SITE}/article/${article.id}/`}
-              title={title}
+              title={`${normalize(title)}\nמאת ${BRAND}`}
               label="שיתוף המאמר:"
             />
           </div>

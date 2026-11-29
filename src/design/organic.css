@@ -405,7 +405,7 @@ select:focus-visible,
   .organic-v2 [data-card] { z-index: auto !important; }
 
   /* hero */
-  .organic-v2 #top { padding: 96px 20px 66px !important; min-height: 0 !important; text-align: center !important; }
+  .organic-v2 #top { padding: 80px 20px 66px !important; min-height: 0 !important; text-align: center !important; }
   .organic-v2 #top h1 { font-size: clamp(37px, 10.8vw, 52px) !important; }
   .organic-v2 #top p { font-size: 17.5px !important; margin: 22px auto 30px !important; max-width: 32ch !important; }
   .organic-v2 #top .pill { font-size: 17px !important; padding: 16px 32px !important; }
@@ -872,7 +872,7 @@ select:focus-visible,
 @media (max-width: 900px) {
   .organic-v2 .hero-areas { gap: 8px !important; }
   .organic-v2 .hero-area { padding: 6px 14px !important; font-size: 16px !important; }
-  .organic-v2 .hero-tagline { max-width: 30ch !important; text-wrap: balance; }
+  .organic-v2 #top .hero-tagline { font-size: 19.5px !important; max-width: 36ch !important; text-wrap: balance; }
   .organic-v2 .hero-place { line-height: 1.6; }
   .organic-v2 .hero-place-part { display: block; }
   .organic-v2 .hero-place-sep { display: none; }
