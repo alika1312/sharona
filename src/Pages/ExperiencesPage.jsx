@@ -15,7 +15,7 @@ export const ExperiencesPage = () => {
         <title>תחומי הטיפול – טיפול רגשי, זוגי, טראומה והדרכת הורים | שרונה קדושאי בר-נס</title>
         <meta
           name="description"
-          content="תחומי הטיפול של שרונה קדושאי בר-נס: טיפול רגשי, ייעוץ וטיפול זוגי, טיפול בטראומה, הדרכת הורים, גירושין בכבוד הדדי וייעוץ והכוונה בצמתי קריירה ולימודים – בקליניקה ואונליין לישראלים בארץ ובחו״ל."
+          content="תחומי הטיפול של שרונה קדושאי בר-נס: טיפול רגשי, ייעוץ וטיפול זוגי, טיפול במשברים ובטראומה, הדרכת הורים, גירושין בכבוד הדדי וייעוץ והכוונה בצמתי קריירה ולימודים – בקליניקה ואונליין לישראלים בארץ ובחו״ל."
         />
         <link rel="canonical" href={`${SITE}/experiences/`} />
         <meta property="og:title" content="תחומי הטיפול – שרונה קדושאי בר-נס" />
@@ -72,7 +72,9 @@ export const ExperiencesPage = () => {
                     {String(index + 1).padStart(2, "0")}
                   </div>
                   <h2 data-reveal data-reveal-delay="80" style={{ fontFamily: "var(--font-heading)", fontWeight: 400, fontSize: 30, lineHeight: 1.25, margin: "0 0 18px", color: "var(--color-accent-2-800)" }}>
-                    {exp.title.trim()}
+                    <Link to={`/experiences/${exp.slug}`} style={{ color: "inherit" }}>
+                      {exp.title.trim()}
+                    </Link>
                   </h2>
                   {/* one paragraph per line; "## " lines are small subheadings */}
                   <div data-reveal data-reveal-delay="160">
@@ -86,12 +88,15 @@ export const ExperiencesPage = () => {
                             {l.slice(3)}
                           </h3>
                         ) : (
-                          <p key={i} style={{ fontSize: 17, lineHeight: 1.75, margin: "0 0 14px", color: muted(78) }}>
+                            <p key={i} className="justify" style={{ fontSize: 17, lineHeight: 1.75, margin: "0 0 14px", color: muted(78) }}>
                             {l}
                           </p>
                         ),
                       )}
                   </div>
+                  <Link to={`/experiences/${exp.slug}`} className="tap-link" style={{ display: "inline-block", marginTop: 6, fontWeight: 700, fontSize: 16, color: "var(--color-accent-2-800)", borderBottom: "2px solid color-mix(in srgb,var(--color-accent-2) 45%,transparent)", paddingBottom: 3 }}>
+                    לעמוד {exp.title.trim()} ←
+                  </Link>
                 </div>
               </div>
             );
@@ -111,7 +116,7 @@ export const ExperiencesPage = () => {
             .map((l) => l.trim())
             .filter(Boolean)
             .map((l, i) => (
-              <p key={i} data-reveal data-reveal-delay={80 + i * 50} style={{ fontSize: 17.5, lineHeight: 1.75, margin: "0 0 14px", color: muted(80) }}>
+              <p key={i} data-reveal data-reveal-delay={80 + i * 50} className="justify center-last" style={{ fontSize: 17.5, lineHeight: 1.75, margin: "0 0 14px", color: muted(80) }}>
                 {l}
               </p>
             ))}

@@ -13,7 +13,7 @@ const { articles } = await import(
   pathToFileURL(resolve(root, "src/information/articles.js")).href
 );
 // Same derivation the article page uses, so llms.txt matches the emitted <meta>.
-const { articleDescription, normalize } = await import(
+const { articleDescription, normalize, trimToWord } = await import(
   pathToFileURL(resolve(root, "src/information/articleMeta.js")).href
 );
 
@@ -39,7 +39,7 @@ const staticPages = [
   {
     path: "/experiences/",
     title: "תחומי הטיפול",
-    desc: "טיפול רגשי, ייעוץ וטיפול זוגי, טיפול בטראומה, הדרכת הורים, גירושין בכבוד הדדי וייעוץ והכוונה בצמתי קריירה ולימודים.",
+    desc: "טיפול רגשי, ייעוץ וטיפול זוגי, טיפול במשברים ובטראומה, הדרכת הורים, גירושין בכבוד הדדי וייעוץ והכוונה בצמתי קריירה ולימודים.",
   },
   {
     path: "/workshops/",
@@ -68,13 +68,33 @@ const staticPages = [
   },
 ];
 
+const { experiences } = await import(
+  pathToFileURL(resolve(root, "src/information/experiences.js")).href
+);
+const { workshops } = await import(
+  pathToFileURL(resolve(root, "src/information/workshops.js")).href
+);
+
+// One page per treatment area and per workshop (see ExperiencePage /
+// WorkshopPage — the same titles and descriptions they emit).
+const areaPages = experiences.map((e) => ({
+  path: `/experiences/${e.slug}/`,
+  title: e.title.trim(),
+  desc: e.seoDescription,
+}));
+const workshopPages = workshops.map((w) => ({
+  path: `/workshops/${w.slug}/`,
+  title: normalize(w.title),
+  desc: trimToWord(w.summary),
+}));
+
 const articlePages = articles.map((a) => ({
   path: `/article/${a.id}/`,
   title: normalize(a.title),
   desc: articleDescription(a),
 }));
 
-const allPages = [...staticPages, ...articlePages];
+const allPages = [...staticPages, ...areaPages, ...workshopPages, ...articlePages];
 
 // ---- sitemap.xml ----
 // No <lastmod>: stamping every URL with the build date claimed every page
@@ -95,12 +115,22 @@ Sitemap: ${BASE}/sitemap.xml
 `;
 
 // ---- llms.txt ----
-const llms = `# שרונה קדושאי בר-נס
+const llms = `# שרונה קדושאי בר-נס (M.A)
 
 > יועצת ומטפלת חינוכית-רגשית. מתמחה בטיפול רגשי, ייעוץ וטיפול זוגי, הדרכת הורים, טיפול במשבר ובטראומה, וייעוץ בתחומי תעסוקה וקריירה. טיפול קצר מועד ליחידים, זוגות, משפחות וקבוצות – אונליין ובאזור ירושלים ומבשרת ציון, בעברית (אפשרי גם בשילוב אנגלית).
 
 ## עמודים
 ${staticPages
+  .map((p) => `- [${p.title}](${BASE}${p.path}): ${p.desc}`)
+  .join("\n")}
+
+## תחומי הטיפול
+${areaPages
+  .map((p) => `- [${p.title}](${BASE}${p.path}): ${p.desc}`)
+  .join("\n")}
+
+## סדנאות
+${workshopPages
   .map((p) => `- [${p.title}](${BASE}${p.path}): ${p.desc}`)
   .join("\n")}
 

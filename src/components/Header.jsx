@@ -224,21 +224,29 @@ export const Header = () => {
             aria-controls="org-drawer"
             ref={toggleRef}
             data-navtoggle
+            // A word next to the lines: people testing the site didn't
+            // realise the bare lines opened the menu.
             style={{
-              width: 46,
-              height: 46,
-              padding: 0,
+              height: 44,
+              padding: "0 14px",
               border: "none",
-              background: "none",
+              borderRadius: 999,
+              background: "color-mix(in srgb,var(--color-accent-2) 14%,transparent)",
+              color: "var(--color-accent-2-800)",
               cursor: "pointer",
               alignItems: "center",
               justifyContent: "center",
-              flexDirection: "column",
-              gap: 5,
+              gap: 9,
+              fontFamily: "var(--font-body)",
+              fontWeight: 700,
+              fontSize: 15.5,
             }}
           >
-            <span data-nb style={burgerLine(menuOpen, 1)} />
-            <span data-nb style={burgerLine(menuOpen, 2)} />
+            <span aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+              <span data-nb style={burgerLine(menuOpen, 1)} />
+              <span data-nb style={burgerLine(menuOpen, 2)} />
+            </span>
+            <span aria-hidden="true">{menuOpen ? "סגירה" : "תפריט"}</span>
           </button>
         </div>
       </header>

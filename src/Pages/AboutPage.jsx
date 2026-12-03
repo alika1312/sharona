@@ -98,11 +98,11 @@ function AboutPage() {
               <span data-reveal style={{ display: "block" }}>קצת עליי</span>
             </h1>
             <div data-reveal data-reveal-delay="80" style={{ margin: "0 0 22px", lineHeight: 1.45 }}>
-              <div style={{ fontSize: 19, fontWeight: 700, color: "var(--color-text)" }}>שרונה קדושאי בר-נס</div>
+              <div style={{ fontSize: 19, fontWeight: 700, color: "var(--color-text)" }}>שרונה קדושאי בר-נס <span dir="ltr">(M.A)</span></div>
               <div style={{ fontSize: 17, color: muted(70) }}>יועצת ומטפלת רגשית וזוגית</div>
             </div>
             {aboutParas.map((p, i) => (
-              <p key={i} data-reveal data-reveal-delay={160 + i * 60} style={{ fontSize: 18.5, lineHeight: 1.72, margin: "0 0 18px", color: muted(80) }}>
+              <p key={i} data-reveal data-reveal-delay={160 + i * 60} style={{ fontSize: 18.5, lineHeight: 1.72, margin: "0 0 18px", color: muted(80) }} className="justify">
                 {p}
               </p>
             ))}

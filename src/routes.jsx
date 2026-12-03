@@ -4,6 +4,8 @@ import HomePage from "./Pages/HomePage";
 import AboutPage from "./Pages/AboutPage";
 import { ArticlesPage } from "./Pages/ArticlesPage";
 import { ExperiencesPage } from "./Pages/ExperiencesPage";
+import { ExperiencePage } from "./Pages/ExperiencePage";
+import { WorkshopPage } from "./Pages/WorkshopPage";
 import { ArticlePage } from "./Pages/ArticlePage";
 import WorkshopsPage from "./Pages/WorkshopsPage";
 import FaqPage from "./Pages/FaqPage";
@@ -11,6 +13,8 @@ import AccessibilityPage from "./Pages/AccessibilityPage";
 import PrivacyPage from "./Pages/PrivacyPage";
 import NotFoundPage from "./Pages/NotFoundPage";
 import { articles } from "./information/articles";
+import { experiences } from "./information/experiences";
+import { workshops } from "./information/workshops";
 
 // react-router data routes, consumed by vite-react-ssg for static generation.
 export const routes = [
@@ -23,7 +27,19 @@ export const routes = [
       { path: "home", element: <Redirect to="/" /> },
       { path: "about", element: <AboutPage /> },
       { path: "experiences", element: <ExperiencesPage /> },
+      {
+        path: "experiences/:slug",
+        element: <ExperiencePage />,
+        // one static page per treatment area, each with its own SEO
+        getStaticPaths: () => experiences.map((e) => `experiences/${e.slug}`),
+      },
       { path: "workshops", element: <WorkshopsPage /> },
+      {
+        path: "workshops/:slug",
+        element: <WorkshopPage />,
+        // one static page per workshop, each a link Sharona can send
+        getStaticPaths: () => workshops.map((w) => `workshops/${w.slug}`),
+      },
       { path: "articles", element: <ArticlesPage /> },
       { path: "faq", element: <FaqPage /> },
       { path: "accessibility", element: <AccessibilityPage /> },

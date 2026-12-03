@@ -1084,3 +1084,15 @@ html.a11y-still *::after {
   .cookie-bar { flex-direction: column; align-items: stretch; text-align: center; bottom: 80px; }
   .cookie-actions { justify-content: center; }
 }
+
+/* ---- long text set flush on both sides, like justified text in Word ----
+   (Sharona's request). The last line of a centred block stays centred. */
+.justify { text-align: justify; text-justify: inter-word; }
+.justify.center-last { text-align-last: center; }
+
+/* ---- about on a phone: her name sits closer under the hero portrait ----
+   (Sharona: less empty space before the name) */
+@media (max-width: 900px) {
+  .organic-v2 #top { padding-bottom: 36px !important; }
+  .organic-v2 #about [data-pin-inner] { padding-top: 30px !important; }
+}

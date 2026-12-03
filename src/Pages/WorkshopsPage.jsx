@@ -27,7 +27,9 @@ const OrgWorkshopCard = ({ workshop, delay }) => {
       )}
       <div style={{ padding: 30, display: "flex", flexDirection: "column", flex: 1 }}>
         <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 400, fontSize: 23, lineHeight: 1.3, margin: "0 0 14px", color: "var(--color-accent-2-800)" }}>
-          {workshop.title.trim()}
+          <Link to={`/workshops/${workshop.slug}`} style={{ color: "inherit" }}>
+            {workshop.title.trim()}
+          </Link>
         </h3>
         {/* Closed: Sharona's short summary and the who / how-long line.
             Open: the full write-up — which stays in the HTML while closed
@@ -41,7 +43,7 @@ const OrgWorkshopCard = ({ workshop, delay }) => {
               {workshop.meta}
             </p>
           )}
-          <p hidden={!open} style={{ margin: 0, fontSize: 16.5, lineHeight: 1.68, whiteSpace: "pre-line", color: muted(74) }}>
+          <p hidden={!open} className="justify" style={{ margin: 0, fontSize: 16.5, lineHeight: 1.68, whiteSpace: "pre-line", color: muted(74) }}>
             {workshop.description.trim()}
           </p>
         </div>
@@ -64,6 +66,10 @@ const OrgWorkshopCard = ({ workshop, delay }) => {
             </Link>
           )}
         </div>
+        {/* its own page — a link that can be sent, with Sharona's name */}
+        <Link to={`/workshops/${workshop.slug}`} className="tap-link" style={{ marginTop: 16, alignSelf: "flex-start", fontWeight: 700, fontSize: 15, color: "var(--color-accent-2-700)" }}>
+          לעמוד הסדנה ולשיתוף ←
+        </Link>
       </div>
     </div>
   );

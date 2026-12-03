@@ -18,12 +18,12 @@ const HEAD = "var(--font-heading)";
 // The six treatment areas, in Sharona's order and wording. Each card opens
 // its full write-up on /experiences. Online therapy has its own section.
 const services = [
-  { title: "טיפול רגשי", to: "/experiences#emotional", text: "ליווי בהתמודדות עם משברי חיים, חרדה, מתח ולחץ נפשי, בתקופות של קושי ושינוי." },
-  { title: "ייעוץ וטיפול זוגי", to: "/experiences#couples", text: "מרחב לשיפור התקשורת, לחיזוק הקרבה והאינטימיות ולצליחת משברים בזוגיות." },
-  { title: "טיפול בטראומה", to: "/experiences#trauma", text: "עיבוד ממוקד ורגיש של אירועים קשים, לחיזוק החוסן והחזרה לתפקוד." },
-  { title: "הדרכת הורים", to: "/experiences#parents", text: "כלים, ליווי רגשי והכוונה להורות מיטיבה ולהתמודדות עם הקשיים של ילדיכם." },
-  { title: "גירושין בכבוד הדדי", to: "/experiences#divorce", text: "ליווי בתהליך הפרידה לשם הפחתת קונפליקטים, הגעה להסכמות משותפות, קידום תקשורת חיובית ושמירה על טובת הילדים." },
-  { title: "ייעוץ והכוונה בצמתי קריירה ולימודים", to: "/experiences#career", text: "ליווי בהתלבטויות מקצועיות, סיוע בבחירת מסלול לימודים, שחרור תחושת תקיעות וליווי עד לתפקיד הרצוי." },
+  { title: "טיפול רגשי", to: "/experiences/emotional", text: "ליווי בהתמודדות עם משברי חיים, חרדה, מתח ולחץ נפשי, בתקופות של קושי ושינוי." },
+  { title: "ייעוץ וטיפול זוגי", to: "/experiences/couples", text: "מרחב לשיפור התקשורת, לחיזוק הקרבה והאינטימיות ולצליחת משברים בזוגיות." },
+  { title: "טיפול במשברים ובטראומה", to: "/experiences/trauma", text: "עיבוד ממוקד ורגיש של אירועים קשים, לחיזוק החוסן והחזרה לתפקוד." },
+  { title: "הדרכת הורים", to: "/experiences/parents", text: "כלים, ליווי רגשי והכוונה להורות מיטיבה ולהתמודדות עם הקשיים של ילדיכם." },
+  { title: "גירושין בכבוד הדדי", to: "/experiences/divorce", text: "ליווי בתהליך הפרידה לשם הפחתת קונפליקטים, הגעה להסכמות משותפות, קידום תקשורת חיובית ושמירה על טובת הילדים." },
+  { title: "ייעוץ והכוונה בצמתי קריירה ולימודים", to: "/experiences/career", text: "ליווי בהתלבטויות מקצועיות, סיוע בבחירת מסלול לימודים, שחרור תחושת תקיעות וליווי עד לתפקיד הרצוי." },
 ];
 
 // What Israelis abroad come for — Sharona's own list for the online section.
@@ -31,10 +31,10 @@ const onlineAreas = ["טיפול וייעוץ זוגי", "טיפול רגשי א
 
 // The four round tags under the hero headline, in Sharona's order.
 const heroAreas = [
-  { label: "טיפול רגשי", to: "/experiences#emotional" },
-  { label: "ייעוץ וטיפול זוגי", to: "/experiences#couples" },
-  { label: "טיפול בטראומה", to: "/experiences#trauma" },
-  { label: "הדרכת הורים", to: "/experiences#parents" },
+  { label: "טיפול רגשי", to: "/experiences/emotional" },
+  { label: "ייעוץ וטיפול זוגי", to: "/experiences/couples" },
+  { label: "טיפול במשברים ובטראומה", to: "/experiences/trauma" },
+  { label: "הדרכת הורים", to: "/experiences/parents" },
 ];
 
 const steps = [
@@ -249,7 +249,7 @@ function HomePage() {
             </h1>
             {/* the line that sets her apart, right under the headline */}
             <p className="hero-tagline" style={{ fontSize: "clamp(20px,1.9vw,25px)", lineHeight: 1.5, maxWidth: "40ch", textWrap: "balance", margin: "20px 0 0", color: "var(--color-text)" }}>
-              טיפול ממוקד, המשלב עבודה רגשית מעמיקה עם כלים מעשיים לשינוי בחיי היומיום.
+              טיפול ממוקד, המשלב עבודה רגשית מעמיקה עם כלים מעשיים לשינוי בחיי היומיום
             </p>
             {/* the four areas as round tags — plain HTML text, each a link to
                 its write-up on /experiences */}
@@ -307,7 +307,7 @@ function HomePage() {
             <div style={{ flex: 1.08 }}>
               {/* her name heads the section (moved here from the hero), with
                   "קצת עליי" under it, sat right on the text it introduces */}
-              <h2 style={{ ...h2Style, fontSize: 42, color: "var(--color-accent-2-800)", margin: "0 0 6px" }}>שרונה קדושאי בר-נס</h2>
+              <h2 style={{ ...h2Style, fontSize: 42, color: "var(--color-accent-2-800)", margin: "0 0 6px" }}>שרונה קדושאי בר-נס <span dir="ltr" style={{ whiteSpace: "nowrap" }}>(M.A)</span></h2>
               <div className="ab-sub" style={{ fontFamily: HEAD, fontSize: 25, lineHeight: 1.3, color: "var(--color-accent-2-700)", margin: "0 0 18px" }}>קצת עליי</div>
               {aboutLines.map((line, i) => (
                 <p key={i} style={{ fontSize: 19, lineHeight: 1.7, margin: i === aboutLines.length - 1 ? "0 0 26px" : "0 0 20px", color: "var(--color-text)" }}>

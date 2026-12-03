@@ -1,6 +1,9 @@
+// Each workshop has its own page at /workshops/<slug>/ — a link Sharona can
+// send on its own, which shows the workshop and her name when shared.
 export const workshops = [
   {
     title: "בשפת אהבה נדבר",
+    slug: "love-language",
     // the card shows these two until "קרא/י עוד" opens the full text
     summary: "סדנה זוגית חווייתית בעקבות חמש שפות האהבה. גלו מהי שפת האהבה שלכם ושל בן או בת הזוג, ותיהנו מבילוי זוגי מיוחד, מהנה ומקרב.",
     meta: "לזוג אחד או לקבוצת זוגות · כשעתיים",
@@ -31,6 +34,7 @@ export const workshops = [
   },
   {
     title: "לדבר, להקשיב, להתקרב",
+    slug: "couple-communication",
     // the card shows these two until "קרא/י עוד" opens the full text
     summary: "סדנת תקשורת זוגית חווייתית עם התנסויות, תובנות וכלים שיעזרו לכם להבין זה את זו, להקשיב באמת ולהרגיש קרובים יותר, גם כשלא מסכימים.",
     meta: "לזוג אחד או לקבוצת זוגות · כשעתיים",
@@ -66,6 +70,7 @@ export const workshops = [
   },
   {
     title: "אמא שבתוכי",
+    slug: "ima-shebetochi",
     // the card shows these two until "קרא/י עוד" opens the full text
     summary: "סדנה נשית מרגשת על הקשר עם אמא, על מה שקיבלנו ממנה, על מה שמלווה אותנו עד היום ועל מה שאנחנו בוחרות לקחת איתנו הלאה.",
     meta: "לנשים ולקבוצות נשים · כשעתיים",
@@ -91,6 +96,7 @@ export const workshops = [
   },
   {
     title: "הילדה הפנימית",
+    slug: "inner-child",
     // the card shows these two until "קרא/י עוד" opens the full text
     summary: "מפגש חווייתי ומרגש להיכרות מחודשת עם הילדה שבתוכנו, להבנת דפוסים ותגובות רגשיות ולגילוי דרכים לחמלה עצמית ולשינוי.",
     meta: "לנשים ולקבוצות נשים · כשעתיים וחצי",
@@ -114,6 +120,7 @@ export const workshops = [
   },
   {
     title: "חזון אישי ובניית תמונת עתיד מיטבית",
+    slug: "personal-vision",
     // the card shows these two until "קרא/י עוד" opens the full text
     summary: "סדנה יצירתית ומעוררת השראה לבניית חזון אישי, זוגי או ארגוני. בעזרת דמיון מודרך ומפת עתיד נתחבר לחלומות, לרצונות ולמטרות שלנו.",
     meta: "לזוגות, קבוצות וארגונים · שעתיים וחצי עד שלוש",
@@ -143,6 +150,7 @@ export const workshops = [
   },
   {
     title: "פרשת השבוע ככלי לצמיחה והתפתחות אישית",
+    slug: "parashat-hashavua",
     // the card shows these two until "קרא/י עוד" opens the full text
     summary: "מפגש חווייתי ומעורר מחשבה המחבר בין פרשות השבוע, תכנים מעולם הפסיכולוגיה וחיי היומיום. דרך התבוננות בסיפורים ובדמויות נגלה נקודות מבט חדשות על עצמנו, על מערכות היחסים שלנו ועל האתגרים שבדרך, ונצא עם תובנות וכלים מעשיים לחיי היומיום.",
     meta: "לזוגות ולקבוצות · כשעה וחצי עד שעתיים",
