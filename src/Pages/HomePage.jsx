@@ -102,7 +102,7 @@ const railSections = [
 // review then joins them for the carousel at the end of the section, so the
 // full set is readable without leaving the homepage. `sweep: false` is what
 // motion.js reads to keep the extras out of the one-at-a-time entrance.
-const featuredVoiceIds = [18, 17, 2, 7, 11, 12, 16];
+const featuredVoiceIds = [20, 18, 17, 2, 7, 11, 12];
 
 const voices = [
   ...featuredVoiceIds

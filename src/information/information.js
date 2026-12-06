@@ -125,7 +125,7 @@ Thank you Sharona for all the help you have given me and  my family.
   },
   {
     id: 18,
-    name: `נועה, צור הדסה`,
+    name: `נועה, ארה"ב`,
     // The homepage card shows `excerpt`; the full text is what /about-style
     // long reads and the testimonial page use.
     excerpt: `הגעתי לשרונה עם משהו שסחבתי איתי במשך 16 שנים, משהו שהדחקתי, השתקתי, ולא באמת הבנתי עד כמה הוא עדיין חי בתוכי ומשפיע עלי. היום אני יכולה להגיד בלב שלם שאני מאושרת שריפאתי את הפצע.
